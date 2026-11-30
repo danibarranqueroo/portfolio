@@ -925,7 +925,7 @@ main > .wide {
 @media print {
   @page {
     size: A4;
-    margin: 10mm 14mm;
+    margin: 8mm 14mm;
   }
   :root {
     color-scheme: light;
@@ -991,6 +991,11 @@ main > .wide {
   .cv-entry-dates,
   .cv-entry-meta {
     font-size: 9pt;
+  }
+  /* The inherited body line-height gave each one-line meta ~20px for 9pt
+     text; matching the bullets is what keeps the CV on one A4 page. */
+  .cv-entry-meta {
+    line-height: 1.27;
   }
   .cv-summary,
   .cv-bullets,

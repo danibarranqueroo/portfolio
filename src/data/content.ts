@@ -32,7 +32,8 @@ export interface Row {
   v: string;
 }
 /**
- * A project row, which may point at its source.
+ * A project row, which may point at its source, or at its site when the
+ * source is not public yet.
  *
  * Its own type rather than an optional field on Row: six other sections use
  * Row, and none of them has anything to link to.
@@ -106,7 +107,7 @@ export const content: Record<Lang, SiteContent> = {
       statement: 'Software engineering that secures the whole stack. SDK to UI, cloud to AI.',
       cta: 'Read the CV',
       now: [
-        { k: 'Role', v: 'Cloud Security Engineer at Prowler' },
+        { k: 'Role', v: 'Building Lykoi, after two years at Prowler' },
         {
           k: 'Focus',
           v: 'Python backend (Django, Celery) and multi-cloud security checks, new providers end to end',
@@ -121,11 +122,11 @@ export const content: Record<Lang, SiteContent> = {
       title: 'Who I am',
       lede: 'I came to the cloud almost by accident, and stayed because every new provider is a whole system to take apart.',
       body: [
-        'Hey there, I’m Dani. Cloud security engineer at Prowler, and a graduate of the Universidad de Granada in Computer Engineering and Business Administration. Away from the screen: sport, coffee, watching football, video games, and the geekier end of film and television, from Marvel to Game of Thrones.',
+        'Hey there, I’m Dani. Software engineer, two years at Prowler and now building Lykoi. I am a graduate of the Universidad de Granada in Computer Engineering and Business Administration. Away from the screen: sport, coffee, watching football, video games, and the geekier end of film and television, from Marvel to Game of Thrones.',
         'Security interested me long before the cloud did. I took a Google Cloud course mostly out of curiosity, and it pulled me in. The offer from Prowler arrived just as I was finishing my degree, and that was when I found out this work genuinely excites me.',
-        'I started by going deep on AWS, then opened out. Today I write new checks for AWS, Azure and GCP, and I have added whole providers like MongoDB Atlas, Microsoft 365, Vercel, Linode and OpenStack, so that anyone running on them can scan and secure them. 528 commits into Prowler so far.',
+        'I started by going deep on AWS, then opened out. I wrote new checks for AWS, Azure and GCP, and added whole providers like MongoDB Atlas, Microsoft 365, Vercel, Linode and OpenStack, so that anyone running on them can scan and secure them. 528 commits into Prowler in all.',
         'The degree gave me the foundations I still use every day: Docker, cloud computing, web development, networking, and enough of the underlying systems to reason about what a service is really doing. The business half gave me something else entirely. It taught me to understand what a client actually needs, to weigh a feature against a SWOT analysis, to read a project as a business decision and not only a technical one, and to synthesise an argument and explain it. It means I am not only the person who writes the code, and I can be useful in rooms where that matters.',
-        'I have also lived and studied in Annecy, in France, and Shrewsbury, in England. Being dropped somewhere you do not speak the language fluently teaches you to work things out and to get on with people quickly, which turns out to be most of what remote work asks of you. Today I work in English every day with an international team.',
+        'I have also lived and studied in Annecy, in France, and Shrewsbury, in England. Being dropped somewhere you do not speak the language fluently teaches you to work things out and to get on with people quickly, which turns out to be most of what remote work asks of you. At Prowler I worked in English every day with an international team.',
         'What I want next is to go deeper into large-scale backend systems and cloud architecture.',
       ],
       education: [
@@ -140,11 +141,34 @@ export const content: Record<Lang, SiteContent> = {
     experience: {
       eyebrow: 'Experience',
       title: 'What I’ve\nshipped',
-      lede: 'I work on the detection side of an open-source cloud security scanner: the checks that find misconfigurations, and the providers that let people run them against whatever cloud they are actually on.',
+      lede: 'For two years I worked on the detection side of an open-source cloud security scanner: the checks that find misconfigurations, and the providers that let people run them against whatever cloud they are actually on. Now I am building Lykoi.',
       roles: [
         {
+          company: 'Lykoi',
+          meta: 'Creator & Lead Developer · Sep 2026 – present · Open source (AGPL-3.0) · lykoi.app',
+          impacts: [
+            {
+              metric: '4',
+              text: 'Connectors, for Wazuh, Prowler, Trivy and Nuclei, with every finding normalised to OCSF.',
+            },
+            {
+              metric: 'Rank',
+              text: 'Findings from different tools correlated into ranked incidents.',
+            },
+            {
+              metric: 'MCP',
+              text: 'An MCP server, so AI agents can work with the same incidents.',
+            },
+            {
+              metric: 'OSS',
+              text: 'Self-hosted, written in TypeScript, AGPL-3.0. In development and not installable yet.',
+            },
+          ],
+          tags: ['TypeScript', 'OCSF', 'MCP', 'Wazuh', 'Prowler', 'Trivy', 'Nuclei'],
+        },
+        {
           company: 'Prowler',
-          meta: 'Cloud Security Engineer · Jan 2025 – present · Remote',
+          meta: 'Cloud Security Engineer · Jan 2025 – Sep 2026 · Remote',
           impacts: [
             {
               metric: '528',
@@ -171,8 +195,8 @@ export const content: Record<Lang, SiteContent> = {
               text: 'Production incidents and releases, together with the platform team.',
             },
             {
-              metric: 'Now',
-              text: 'Leading the detection and remediation team, after a year of community issue triage, pull request review and Slack support.',
+              metric: 'Lead',
+              text: 'Led the detection and remediation team, after a year of community issue triage, pull request review and Slack support.',
             },
           ],
           tags: [
@@ -241,6 +265,11 @@ export const content: Record<Lang, SiteContent> = {
       title: 'Things I\nbuilt',
       lede: 'Mostly things that started as a problem I had myself, and turned out not to be only mine.',
       items: [
+        {
+          k: 'Lykoi',
+          v: 'An open-source (AGPL-3.0), self-hosted security platform in TypeScript, which I am building now. Its connectors pull in findings from Wazuh, Prowler, Trivy and Nuclei, normalise them to OCSF and correlate them into ranked incidents, with an MCP server so AI agents can work with them too. In development, and not installable yet.',
+          repo: 'https://lykoi.app',
+        },
         {
           k: 'Nubify',
           v: 'My final degree project: a Python CLI that lets someone start on AWS without the two fears that stop people, the fear of breaking something and the fear of the bill. It estimates real cost through the AWS Pricing API before anything is created. I wrote it because I had exactly that fear in my first months at Prowler.',
@@ -327,7 +356,7 @@ export const content: Record<Lang, SiteContent> = {
       role: 'Cloud Security Engineer',
       location: 'Granada, Spain',
       summary:
-        'Software engineer at Prowler, the open-source cloud security platform (14.8k GitHub stars). I build security checks and whole cloud providers in Python, from the SDK and backend to the API and web UI, and lead the detection and remediation team.',
+        'Software engineer. Two years at Prowler, the open-source cloud security platform (14.8k GitHub stars), building security checks and whole cloud providers in Python, from the SDK and backend to the API and web UI, and leading the detection and remediation team. Now building Lykoi, an open-source security platform.',
       education: [
         {
           title: 'Universidad de Granada',
@@ -342,16 +371,24 @@ export const content: Record<Lang, SiteContent> = {
       ],
       experience: [
         {
+          title: 'Lykoi',
+          meta: 'Creator & Lead Developer · Open source (AGPL-3.0) · lykoi.app',
+          dates: 'Sep 2026 – Present',
+          bullets: [
+            'Self-hosted platform in TypeScript that correlates Wazuh, Prowler, Trivy and Nuclei findings into ranked incidents (OCSF, MCP).',
+          ],
+        },
+        {
           title: 'Prowler',
           meta: 'Cloud Security Engineer · Remote',
-          dates: 'Jan 2025 – Present',
+          dates: 'Jan 2025 – Sep 2026',
           bullets: [
-            '528 commits merged since January 2025.',
+            '528 commits merged.',
             'Built the OpenStack and Okta providers end to end: SDK, checks, API, web UI, docs.',
             'Security checks across 15 cloud providers, from AWS and Azure to Okta and OpenStack.',
             'Extended Attack Paths, the graph chaining misconfigurations to critical resources.',
             'Backend work on the Prowler App with Django REST Framework, PostgreSQL and Celery workers.',
-            'Support production incidents and releases alongside the platform team.',
+            'Led the detection and remediation team; supported production incidents and releases.',
           ],
         },
         {
@@ -359,8 +396,7 @@ export const content: Record<Lang, SiteContent> = {
           meta: 'Junior Cloud Security Engineer · Remote',
           dates: 'Jun 2024 – Dec 2024',
           bullets: [
-            '80 pull requests merged, from Google Cloud test coverage into new detections.',
-            'Moved up to Cloud Security Engineer after seven months.',
+            '80 pull requests merged; promoted to Cloud Security Engineer after seven months.',
           ],
         },
       ],
@@ -398,8 +434,7 @@ export const content: Record<Lang, SiteContent> = {
       ],
       achievements: [
         'Sixth of 398 contributors to Prowler by commit count, on a project with 14.8k stars.',
-        'Lead the detection and remediation team.',
-        'Maintain the open-source community: issue triage, pull request review and Slack support.',
+        'Maintained the open-source community: issue triage, pull request review and Slack support.',
         'Speaker at Hackén, Jaén, two consecutive years. Attended AWS re:Invent, fwd:cloudsec and RootedCON.',
       ],
     },
@@ -414,7 +449,7 @@ export const content: Record<Lang, SiteContent> = {
         'Ingeniero de software especializado en seguridad, desarrollando full-stack, IA y cloud.',
       cta: 'Ver el CV',
       now: [
-        { k: 'Puesto', v: 'Cloud Security Engineer en Prowler' },
+        { k: 'Puesto', v: 'Construyendo Lykoi, tras dos años en Prowler' },
         {
           k: 'Enfoque',
           v: 'Backend en Python (Django, Celery) y checks de seguridad multicloud, providers nuevos end to end',
@@ -429,11 +464,11 @@ export const content: Record<Lang, SiteContent> = {
       title: 'Quién soy',
       lede: 'Llegué al cloud casi de casualidad y me quedé porque cada provider nuevo es un sistema entero que desmontar.',
       body: [
-        'Hola, soy Dani. Cloud Security Engineer en Prowler y graduado en el Doble Grado de Ingeniería Informática y ADE por la Universidad de Granada. Fuera de la pantalla: deporte, café, fútbol, videojuegos y la parte más friki del cine y las series, de Marvel a Juego de Tronos.',
+        'Hola, soy Dani. Ingeniero de software, dos años en Prowler y ahora construyendo Lykoi. Graduado en el Doble Grado de Ingeniería Informática y ADE por la Universidad de Granada. Fuera de la pantalla: deporte, café, fútbol, videojuegos y la parte más friki del cine y las series, de Marvel a Juego de Tronos.',
         'La seguridad me interesaba mucho antes que el cloud. Hice un curso de Google Cloud casi por curiosidad y me fue enganchando. Justo al terminar la carrera me llegó la oportunidad de entrar en Prowler, y ahí me di cuenta de que esto me gusta de verdad.',
-        'Empecé a fondo con AWS y poco a poco me fui abriendo. Hoy escribo checks nuevos para AWS, Azure y GCP, y he añadido providers enteros como MongoDB Atlas, Microsoft 365, Vercel, Linode y OpenStack, para que cualquiera que trabaje sobre ellos pueda escanearlos y securizarlos. 528 commits en Prowler.',
+        'Empecé a fondo con AWS y poco a poco me fui abriendo. Escribí checks nuevos para AWS, Azure y GCP, y añadí providers enteros como MongoDB Atlas, Microsoft 365, Vercel, Linode y OpenStack, para que cualquiera que trabaje sobre ellos pueda escanearlos y securizarlos. 528 commits en Prowler en total.',
         'La carrera me dio las bases que sigo usando a diario: Docker, cloud computing, desarrollo web, redes y lo suficiente de sistemas para entender qué hace de verdad un servicio por debajo. La parte de ADE me dio otra cosa distinta: entender qué necesita de verdad un cliente, valorar una feature con un DAFO, leer un proyecto como una decisión de negocio y no solo técnica, y saber resumir un argumento y defenderlo. Hace que no sea solo el que programa.',
-        'También he vivido y estudiado en Annecy (Francia) y en Shrewsbury (Inglaterra). Que te suelten en un sitio donde no dominas el idioma te enseña a buscarte la vida y a entenderte rápido con la gente, que al final es buena parte de lo que pide trabajar en remoto. Hoy trabajo en inglés a diario con un equipo internacional.',
+        'También he vivido y estudiado en Annecy (Francia) y en Shrewsbury (Inglaterra). Que te suelten en un sitio donde no dominas el idioma te enseña a buscarte la vida y a entenderte rápido con la gente, que al final es buena parte de lo que pide trabajar en remoto. En Prowler trabajaba en inglés a diario con un equipo internacional.',
         'Lo siguiente que quiero es meterme a fondo en sistemas backend a gran escala y en arquitectura cloud.',
       ],
       education: [
@@ -448,11 +483,34 @@ export const content: Record<Lang, SiteContent> = {
     experience: {
       eyebrow: 'Experiencia',
       title: 'Lo que he\nconstruido',
-      lede: 'Trabajo en la parte de detección de un scanner de seguridad cloud open source: los checks que detectan malas configuraciones y los providers que permiten ejecutarlos en cualquier cloud.',
+      lede: 'Durante dos años trabajé en la parte de detección de un scanner de seguridad cloud open source: los checks que detectan malas configuraciones y los providers que permiten ejecutarlos en cualquier cloud. Ahora estoy construyendo Lykoi.',
       roles: [
         {
+          company: 'Lykoi',
+          meta: 'Creador y desarrollador principal · sep. 2026 – actualidad · Open source (AGPL-3.0) · lykoi.app',
+          impacts: [
+            {
+              metric: '4',
+              text: 'Conectores, para Wazuh, Prowler, Trivy y Nuclei, con cada hallazgo normalizado a OCSF.',
+            },
+            {
+              metric: 'Rank',
+              text: 'Hallazgos de herramientas distintas correlados en incidentes priorizados.',
+            },
+            {
+              metric: 'MCP',
+              text: 'Un servidor MCP, para que los agentes de IA trabajen con los mismos incidentes.',
+            },
+            {
+              metric: 'OSS',
+              text: 'Self-hosted, escrito en TypeScript, AGPL-3.0. En desarrollo y aún no instalable.',
+            },
+          ],
+          tags: ['TypeScript', 'OCSF', 'MCP', 'Wazuh', 'Prowler', 'Trivy', 'Nuclei'],
+        },
+        {
           company: 'Prowler',
-          meta: 'Cloud Security Engineer · ene. 2025 – actualidad · En remoto',
+          meta: 'Cloud Security Engineer · ene. 2025 – sep. 2026 · En remoto',
           impacts: [
             {
               metric: '528',
@@ -479,8 +537,8 @@ export const content: Record<Lang, SiteContent> = {
               text: 'Incidencias en producción y releases, junto al equipo de plataforma.',
             },
             {
-              metric: 'Hoy',
-              text: 'Lidero el equipo de detección y remediación, después de un año atendiendo issues de la comunidad, revisando pull requests y dando soporte en Slack.',
+              metric: 'Lead',
+              text: 'Lideré el equipo de detección y remediación, después de un año atendiendo issues de la comunidad, revisando pull requests y dando soporte en Slack.',
             },
           ],
           tags: [
@@ -537,6 +595,11 @@ export const content: Record<Lang, SiteContent> = {
       title: 'Cosas que\nhe hecho',
       lede: 'Casi todo empezó siendo un problema mío, y resultó no ser solo mío.',
       items: [
+        {
+          k: 'Lykoi',
+          v: 'Una plataforma de seguridad open source (AGPL-3.0) y self-hosted en TypeScript, que estoy construyendo ahora. Sus conectores recogen los hallazgos de Wazuh, Prowler, Trivy y Nuclei, los normalizan a OCSF y los correlan en incidentes priorizados, con un servidor MCP para que los agentes de IA también puedan trabajar con ellos. En desarrollo, y aún no instalable.',
+          repo: 'https://lykoi.app',
+        },
         {
           k: 'Nubify',
           v: 'Mi TFG: una CLI en Python para empezar en AWS sin los dos miedos que frenan a todo el mundo, romper algo y la factura. Estima el coste real con la AWS Pricing API antes de crear nada. Lo hice porque yo tenía justo ese miedo en mis primeros meses en Prowler.',
@@ -623,7 +686,7 @@ export const content: Record<Lang, SiteContent> = {
       role: 'Cloud Security Engineer',
       location: 'Granada, España',
       summary:
-        'Ingeniero de software en Prowler, la plataforma open source de seguridad cloud (14.800 estrellas en GitHub). Construyo checks de seguridad y providers cloud completos en Python, del SDK y el backend a la API y la web, y lidero el equipo de detección y remediación.',
+        'Ingeniero de software. Dos años en Prowler, la plataforma open source de seguridad cloud (14.800 estrellas en GitHub), construyendo checks de seguridad y providers cloud completos en Python, del SDK y el backend a la API y la web, y liderando el equipo de detección y remediación. Ahora construyo Lykoi, una plataforma de seguridad open source.',
       education: [
         {
           title: 'Universidad de Granada',
@@ -638,16 +701,24 @@ export const content: Record<Lang, SiteContent> = {
       ],
       experience: [
         {
+          title: 'Lykoi',
+          meta: 'Creador y desarrollador principal · Open source (AGPL-3.0) · lykoi.app',
+          dates: 'sep. 2026 – Actualidad',
+          bullets: [
+            'Plataforma self-hosted en TypeScript que correlaciona hallazgos de Wazuh, Prowler, Trivy y Nuclei en incidentes priorizados (OCSF, MCP).',
+          ],
+        },
+        {
           title: 'Prowler',
           meta: 'Cloud Security Engineer · En remoto',
-          dates: 'ene. 2025 – Actualidad',
+          dates: 'ene. 2025 – sep. 2026',
           bullets: [
-            '528 commits mergeados desde enero de 2025.',
+            '528 commits mergeados.',
             'Monté los providers de OpenStack y Okta end to end: SDK, checks, API, web y documentación.',
             'Checks de seguridad en 15 providers cloud, de AWS y Azure a Okta y OpenStack.',
             'Amplié Attack Paths, el grafo que encadena malas configuraciones hasta recursos críticos.',
             'Backend de Prowler App con Django REST Framework, PostgreSQL y workers de Celery.',
-            'Soporte de incidencias en producción y releases junto al equipo de plataforma.',
+            'Lideré el equipo de detección y remediación; soporte de incidencias en producción y releases.',
           ],
         },
         {
@@ -655,8 +726,7 @@ export const content: Record<Lang, SiteContent> = {
           meta: 'Junior Cloud Security Engineer · En remoto',
           dates: 'jun. 2024 – dic. 2024',
           bullets: [
-            '80 pull requests mergeadas, de los tests de Google Cloud a detecciones nuevas.',
-            'Paso a Cloud Security Engineer a los siete meses.',
+            '80 pull requests mergeadas; ascendido a Cloud Security Engineer a los siete meses.',
           ],
         },
       ],
@@ -694,8 +764,7 @@ export const content: Record<Lang, SiteContent> = {
       ],
       achievements: [
         'Sexto de 398 contribuidores de Prowler por número de commits, en un proyecto con 14.800 estrellas.',
-        'Lidero el equipo de detección y remediación.',
-        'Mantengo la comunidad open source: issues, revisión de pull requests y soporte en Slack.',
+        'Mantuve la comunidad open source: issues, revisión de pull requests y soporte en Slack.',
         'Ponente en Hackén (Jaén) dos años consecutivos. Asistente a AWS re:Invent, fwd:cloudsec y RootedCON.',
       ],
     },
