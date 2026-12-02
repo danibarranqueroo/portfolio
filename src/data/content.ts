@@ -430,7 +430,7 @@ export const content: Record<Lang, SiteContent> = {
         },
         { k: 'AI', v: 'AI-assisted development, LLM workflows, agents and skills' },
         { k: 'Tools', v: 'Git, GitHub Actions, pytest' },
-        { k: 'Spoken languages', v: 'Spanish (native), English (fluent)' },
+        { k: 'Spoken languages', v: 'Spanish (native), English (fluent, C1)' },
       ],
       achievements: [
         'Sixth of 398 contributors to Prowler by commit count, on a project with 14.8k stars.',
@@ -760,7 +760,7 @@ export const content: Record<Lang, SiteContent> = {
         },
         { k: 'IA', v: 'Desarrollo asistido por IA, workflows con LLM, agentes y skills' },
         { k: 'Herramientas', v: 'Git, GitHub Actions, pytest' },
-        { k: 'Idiomas', v: 'Español (nativo), inglés (fluido)' },
+        { k: 'Idiomas', v: 'Español (nativo), inglés (fluido, C1)' },
       ],
       achievements: [
         'Sexto de 398 contribuidores de Prowler por número de commits, en un proyecto con 14.800 estrellas.',
