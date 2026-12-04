@@ -14,6 +14,7 @@ import type { Lang } from '../i18n/ui';
 
 export interface Impact {
   metric: string;
+  /** Accepts inline `**bold**` and `[label](url)`; see lib/inline. */
   text: string;
 }
 export interface Role {
@@ -54,10 +55,17 @@ export interface Links {
   email: string;
 }
 
-/** One CV entry: a job, a degree or a project. */
+/**
+ * One CV entry: a job, a degree or a project.
+ *
+ * `meta` and `bullets` accept inline `**bold**` and `[label](url)`, rendered
+ * by lib/inline. `title` and `sub` are plain text.
+ */
 export interface CvEntry {
   title: string;
-  /** Italic subtitle under the title: role, location, stack. */
+  /** Next to the title on the same line: the role, the degree, the stack. */
+  sub?: string;
+  /** Italic line under the title: what the company is, where, promotions. */
   meta?: string;
   /** Right-aligned on the same line as the title. */
   dates?: string;
@@ -66,21 +74,22 @@ export interface CvEntry {
 
 /**
  * The CV is written separately from the site copy, not derived from it.
- * A CV bullet and a paragraph of prose have different jobs: the site says
- * "Commits merged into Prowler, the sixth-highest of 398 contributors on a
- * project with 14.8k stars", the CV says "528 commits, 6th of 398
- * contributors". The cost is two sets of copy to keep true; the benefit is
- * that neither is a compromise.
+ * A CV bullet and a paragraph of prose have different jobs. The cost is two
+ * sets of copy to keep true; the benefit is that neither is a compromise.
+ *
+ * Sections render in a fixed order: summary, experience, projects, skills,
+ * achievements, education. `summary`, skill values and achievements accept
+ * the same inline markup as CvEntry bullets.
  */
 export interface CvContent {
   role: string;
   location: string;
   summary: string;
-  education: CvEntry[];
   experience: CvEntry[];
   projects: CvEntry[];
   skills: Row[];
   achievements: string[];
+  education: CvEntry[];
 }
 
 export interface SiteContent {
@@ -107,12 +116,15 @@ export const content: Record<Lang, SiteContent> = {
       statement: 'Software engineering that secures the whole stack. SDK to UI, cloud to AI.',
       cta: 'Read the CV',
       now: [
-        { k: 'Role', v: 'Building Lykoi, after two years at Prowler' },
+        { k: 'Role', v: 'Building Lykoi, after more than two years at Prowler' },
         {
           k: 'Focus',
-          v: 'Python backend (Django, Celery) and multi-cloud security checks, new providers end to end',
+          v: 'Detection engineering, automated remediation and new providers end to end',
         },
-        { k: 'Open source', v: 'Prowler, 528 commits' },
+        {
+          k: 'Open source',
+          v: 'Prowler, 528 merged contributions (267 PRs authored, 261 co-authored)',
+        },
         { k: 'Based in', v: 'Granada, Spain' },
       ],
       note: '',
@@ -124,7 +136,7 @@ export const content: Record<Lang, SiteContent> = {
       body: [
         'Hey there, I’m Dani. Software engineer, two years at Prowler and now building Lykoi. I am a graduate of the Universidad de Granada in Computer Engineering and Business Administration. Away from the screen: sport, coffee, watching football, video games, and the geekier end of film and television, from Marvel to Game of Thrones.',
         'Security interested me long before the cloud did. I took a Google Cloud course mostly out of curiosity, and it pulled me in. The offer from Prowler arrived just as I was finishing my degree, and that was when I found out this work genuinely excites me.',
-        'I started by going deep on AWS, then opened out. I wrote new checks for AWS, Azure and GCP, and added whole providers like MongoDB Atlas, Microsoft 365, Vercel, Linode and OpenStack, so that anyone running on them can scan and secure them. 528 commits into Prowler in all.',
+        'I started by going deep on AWS, then opened out. I wrote new checks for AWS, Azure and GCP. I built the OpenStack and Okta providers end to end and co-built Vercel and MongoDB Atlas, so that anyone running on them can scan and secure them. For Microsoft 365 I built the Exchange Online, Defender for Office 365 and SharePoint services, and I reviewed and finished community providers like Huawei Cloud, Linode and E2E Cloud. 528 merged contributions to Prowler in all.',
         'The degree gave me the foundations I still use every day: Docker, cloud computing, web development, networking, and enough of the underlying systems to reason about what a service is really doing. The business half gave me something else entirely. It taught me to understand what a client actually needs, to weigh a feature against a SWOT analysis, to read a project as a business decision and not only a technical one, and to synthesise an argument and explain it. It means I am not only the person who writes the code, and I can be useful in rooms where that matters.',
         'I have also lived and studied in Annecy, in France, and Shrewsbury, in England. Being dropped somewhere you do not speak the language fluently teaches you to work things out and to get on with people quickly, which turns out to be most of what remote work asks of you. At Prowler I worked in English every day with an international team.',
         'What I want next is to go deeper into large-scale backend systems and cloud architecture.',
@@ -141,7 +153,7 @@ export const content: Record<Lang, SiteContent> = {
     experience: {
       eyebrow: 'Experience',
       title: 'What I’ve\nshipped',
-      lede: 'For two years I worked on the detection side of an open-source cloud security scanner: the checks that find misconfigurations, and the providers that let people run them against whatever cloud they are actually on. Now I am building Lykoi.',
+      lede: 'For more than two years I worked on detection and remediation at Prowler, an open-source cloud security platform: the checks that find misconfigurations, the fixers that close them, and the providers that let people run them against whatever cloud they are actually on. Now I am building Lykoi.',
       roles: [
         {
           company: 'Lykoi',
@@ -153,50 +165,62 @@ export const content: Record<Lang, SiteContent> = {
             },
             {
               metric: 'Rank',
-              text: 'Findings from different tools correlated into ranked incidents.',
+              text: 'Findings correlated across hosts, identities and cloud resources, and grouped into ranked incidents with explained risk scores.',
             },
             {
-              metric: 'MCP',
-              text: 'An MCP server, so AI agents can work with the same incidents.',
+              metric: 'API',
+              text: 'One API behind the agent, the CLI, the portal and a read-only MCP server, so AI agents can work with the same incidents.',
             },
             {
               metric: 'OSS',
-              text: 'Self-hosted, written in TypeScript, AGPL-3.0. In development and not installable yet.',
+              text: 'Self-hosted, written in TypeScript, AGPL-3.0, built AI-first with coding agents. In development and not installable yet.',
             },
           ],
           tags: ['TypeScript', 'OCSF', 'MCP', 'Wazuh', 'Prowler', 'Trivy', 'Nuclei'],
         },
         {
           company: 'Prowler',
-          meta: 'Cloud Security Engineer · Jan 2025 – Sep 2026 · Remote',
+          meta: 'Cloud Security Engineer · Jun 2024 – Sep 2026 · Remote · Promoted from junior after seven months',
           impacts: [
             {
-              metric: '528',
-              text: 'Commits merged into Prowler, the sixth-highest of 398 contributors on a project with 14.8k stars.',
+              metric: 'Lead',
+              text: 'Led the Detection & Remediation team of four engineers: planned and split roadmap work, ran weekly dogfooding sessions using the product as a customer would, reviewed every change and unblocked the team.',
             },
             {
-              metric: '15',
-              text: 'Cloud providers worked on: AWS, Azure, Google Cloud, Microsoft 365, OpenStack, Okta, MongoDB Atlas, Oracle Cloud, Alibaba Cloud, GitHub, Vercel and Linode among them.',
+              metric: '140+',
+              text: 'Security checks for AWS, Microsoft 365, Okta and OpenStack, mapped to CIS Benchmarks, DISA STIG and other compliance frameworks: encryption and key management, data exposure, IAM least privilege, logging, IMDSv2, GuardDuty and Amazon Bedrock guardrails.',
+            },
+            {
+              metric: '36',
+              text: '[Fixers](https://github.com/prowler-cloud/prowler/pulls?q=is%3Apr+is%3Amerged+author%3Adanibarranqueroo+fixer) that close critical AWS exposures with one command: public S3 buckets, public snapshots, internet-exposed ports, public Lambda, SQS, ECR and OpenSearch, and KMS keys scheduled for deletion.',
             },
             {
               metric: '2',
-              text: 'OpenStack and Okta, both taken end to end from the core SDK through the checks, the API, the web UI and the documentation.',
+              text: 'Providers built end to end, [OpenStack](https://github.com/prowler-cloud/prowler/pull/9811) and [Okta](https://github.com/prowler-cloud/prowler/pull/11079), from the SDK through the checks, the Django REST API, the Next.js UI and the documentation. Co-built [Vercel](https://github.com/prowler-cloud/prowler/pull/10189) and MongoDB Atlas.',
             },
             {
-              metric: '144',
-              text: 'Pull requests touching security checks and fixers: the detection logic organisations run against their own infrastructure.',
+              metric: 'Okta',
+              text: 'Met customers such as Okta to solve production issues: shipped configurable API [throttling and retries](https://github.com/prowler-cloud/prowler/pull/11702) for their rate limits, and found and reported two bugs in Okta’s official Python SDK.',
             },
             {
-              metric: 'API',
-              text: 'Backend features on the Prowler App: Django REST Framework endpoints, PostgreSQL models and Celery workers that run scans asynchronously.',
+              metric: 'M365',
+              text: 'Made Microsoft 365 assessable beyond Graph, where key settings are only exposed through PowerShell: contributed to the Python–PowerShell bridge and built the [Exchange Online](https://github.com/prowler-cloud/prowler/pull/7408), Defender for Office 365 and SharePoint services, plus Entra ID checks.',
+            },
+            {
+              metric: 'Graph',
+              text: 'Led the Attack Paths redesign from dogfooding: a PoC presented to the CEO and principal engineer, then the [grouped graph UI](https://github.com/prowler-cloud/prowler/pull/12381), [pathfinding.cloud](https://github.com/prowler-cloud/prowler/pull/12237) privilege-escalation coverage in Neo4j/Cypher and the query developer guide.',
+            },
+            {
+              metric: 'Secrets',
+              text: 'Replaced the secrets-detection engine with [Kingfisher](https://github.com/prowler-cloud/prowler/pull/11694) across SDK and API, patched container [CVEs](https://github.com/prowler-cloud/prowler/pull/11592) found by Trivy and reviewed Renovate dependency updates before release.',
             },
             {
               metric: 'Prod',
-              text: 'Production incidents and releases, together with the platform team.',
+              text: 'Joined product and roadmap meetings, redesigned check metadata so findings read clearly, defined happy paths for the Lighthouse AI agent, built the Jira integration, ran billing QA, and debugged production with Sentry and Grafana during releases and incidents.',
             },
             {
-              metric: 'Lead',
-              text: 'Led the detection and remediation team, after a year of community issue triage, pull request review and Slack support.',
+              metric: '528',
+              text: 'Merged contributions, 267 PRs authored and 261 co-authored with teammates and the community. Reviewed and finished community providers (Huawei Cloud, Linode, E2E Cloud), triaged GitHub issues and Slack, and supported Prowler Cloud customers.',
             },
           ],
           tags: [
@@ -204,32 +228,18 @@ export const content: Record<Lang, SiteContent> = {
             'Django',
             'Celery',
             'PostgreSQL',
+            'Neo4j',
+            'Next.js',
             'AWS',
-            'Azure',
-            'Google Cloud',
+            'Microsoft 365',
             'pytest',
           ],
-        },
-        {
-          company: 'Prowler',
-          meta: 'Junior Cloud Security Engineer · Jun 2024 – Dec 2024 · Remote',
-          impacts: [
-            {
-              metric: '80',
-              text: 'Pull requests merged in my first seven months, starting with test coverage for Google Cloud checks and moving quickly into new detections.',
-            },
-            {
-              metric: '7',
-              text: 'Months from first commit to Cloud Security Engineer.',
-            },
-          ],
-          tags: ['Python', 'Google Cloud', 'AWS', 'pytest'],
         },
       ],
       oss: [
         {
           k: 'Prowler',
-          v: 'The open-source cloud security platform. Sixth by commit count of 398 contributors, with 528 commits across 15 providers, from the core SDK through the checks, the API, the web UI and the documentation.',
+          v: 'The open-source cloud security platform. Sixth of 398 contributors, with 528 merged contributions (267 PRs authored, 261 co-authored) across 15 providers, from the core SDK through the checks, the API, the web UI and the documentation.',
         },
         {
           k: 'pathfinding.cloud',
@@ -243,7 +253,7 @@ export const content: Record<Lang, SiteContent> = {
       speaking: [
         {
           k: 'Hackén, Jaén',
-          v: 'Speaker, two consecutive years.',
+          v: 'Speaker, two consecutive years, with talks and a CTF for attendees.',
         },
         {
           k: 'fwd:cloudsec',
@@ -356,86 +366,92 @@ export const content: Record<Lang, SiteContent> = {
       role: 'Cloud Security Engineer',
       location: 'Granada, Spain',
       summary:
-        'Software engineer. Two years at Prowler, the open-source cloud security platform (14.8k GitHub stars), building security checks and whole cloud providers in Python, from the SDK and backend to the API and web UI, and leading the detection and remediation team. Now building Lykoi, an open-source security platform.',
-      education: [
-        {
-          title: 'Universidad de Granada',
-          meta: 'Dual Degree in Computer Engineering and Business Administration',
-          dates: '2019 – 2025',
-        },
-        {
-          title: 'Google Cloud',
-          meta: 'Digital Leader learning path, four badges',
-          dates: '2023',
-        },
-      ],
+        'Cloud security engineer with over two years at Prowler, the open-source cloud security platform (14.8k GitHub stars). I turn research on misconfigurations, data exposure and excessive permissions into tested detections and automated remediation across AWS, Azure, GCP, Microsoft 365, Okta and OpenStack, and I own features end to end: research, product design, Python SDK, Django API and Next.js UI. Led the Detection & Remediation team (4 engineers). Now building Lykoi, an open-source security platform.',
       experience: [
         {
           title: 'Lykoi',
-          meta: 'Creator & Lead Developer · Open source (AGPL-3.0) · lykoi.app',
+          sub: 'Creator & Lead Developer',
           dates: 'Sep 2026 – Present',
+          meta: 'Open source (AGPL-3.0) · TypeScript · [lykoi.app](https://lykoi.app)',
           bullets: [
-            'Self-hosted platform in TypeScript that correlates Wazuh, Prowler, Trivy and Nuclei findings into ranked incidents (OCSF, MCP).',
+            'Self-hosted security platform: pluggable connectors for Wazuh, Prowler, Trivy and Nuclei normalise findings to OCSF, correlate hosts, identities and cloud resources, and group them into ranked incidents with explained risk scores. One API behind the agent, CLI, portal and a read-only MCP server; built AI-first with coding agents.',
           ],
         },
         {
           title: 'Prowler',
-          meta: 'Cloud Security Engineer · Remote',
-          dates: 'Jan 2025 – Sep 2026',
+          sub: 'Cloud Security Engineer',
+          dates: 'Jun 2024 – Sep 2026',
+          meta: 'Open-source cloud security platform (CSPM) · Remote, Spain · promoted from junior after seven months',
           bullets: [
-            '528 commits merged.',
-            'Built the OpenStack and Okta providers end to end: SDK, checks, API, web UI, docs.',
-            'Security checks across 15 cloud providers, from AWS and Azure to Okta and OpenStack.',
-            'Extended Attack Paths, the graph chaining misconfigurations to critical resources.',
-            'Backend work on the Prowler App with Django REST Framework, PostgreSQL and Celery workers.',
-            'Led the detection and remediation team; supported production incidents and releases.',
-          ],
-        },
-        {
-          title: 'Prowler',
-          meta: 'Junior Cloud Security Engineer · Remote',
-          dates: 'Jun 2024 – Dec 2024',
-          bullets: [
-            '80 pull requests merged; promoted to Cloud Security Engineer after seven months.',
+            '**Team leadership.** Led the Detection & Remediation team (4 engineers): planned and split roadmap work, ran weekly dogfooding sessions using the product as a customer would, reviewed every change and unblocked the team.',
+            '**Detection engineering.** Shipped 140+ security checks for AWS, Microsoft 365, Okta and OpenStack, mapped to CIS Benchmarks, DISA STIG and other compliance frameworks: encryption and key management (KMS, Redshift, RDS, Neptune, DynamoDB), data exposure, IAM least privilege, logging, IMDSv2, GuardDuty and Amazon Bedrock guardrails.',
+            '**Automated remediation.** Built 36 [fixers](https://github.com/prowler-cloud/prowler/pulls?q=is%3Apr+is%3Amerged+author%3Adanibarranqueroo+fixer) that close critical AWS exposures with one command: public S3 buckets and ACLs, public RDS, EBS, Neptune and DocumentDB snapshots, internet-exposed ports, public Lambda, SQS, ECR, OpenSearch and AMIs, and KMS keys scheduled for deletion.',
+            '**New providers, end to end.** Built the [OpenStack](https://github.com/prowler-cloud/prowler/pull/9811) provider (34 checks, multi-region; the open cloud behind many public and private clouds) and the [Okta](https://github.com/prowler-cloud/prowler/pull/11079) provider (DISA STIG checks) from SDK to Django REST API, Next.js UI and docs. Co-built the [Vercel](https://github.com/prowler-cloud/prowler/pull/10189) and MongoDB Atlas providers.',
+            '**Customer-driven fixes.** Met customers such as Okta to solve production issues: shipped configurable API [throttling and retries](https://github.com/prowler-cloud/prowler/pull/11702) for their rate limits, and found and reported two bugs in Okta’s official Python SDK.',
+            '**Microsoft 365 beyond Graph.** Helped make M365 assessable when key settings are only exposed through PowerShell and few tools covered it: contributed to the Python–PowerShell bridge and built the [Exchange Online](https://github.com/prowler-cloud/prowler/pull/7408), Defender for Office 365 and SharePoint services, plus Entra ID checks (admin MFA, cloud-only admins, app consent, guest access).',
+            '**Attack Paths.** Led its redesign from weekly dogfooding sessions: PoC presented to the CEO and principal engineer, then shipped the [grouped graph UI](https://github.com/prowler-cloud/prowler/pull/12381), [pathfinding.cloud](https://github.com/prowler-cloud/prowler/pull/12237) privilege-escalation coverage in Neo4j/Cypher and the query developer guide.',
+            '**Secrets and supply chain.** Replaced the secrets-detection engine with [Kingfisher](https://github.com/prowler-cloud/prowler/pull/11694) across SDK and API; patched container [CVEs](https://github.com/prowler-cloud/prowler/pull/11592) found by Trivy and reviewed Renovate dependency updates before release.',
+            '**Product and platform.** Joined product and roadmap meetings; redesigned check metadata across AWS, Azure and M365 so findings read clearly in the product; defined happy paths for the Lighthouse AI agent; built the Jira integration, fixed API and Docker deployment issues (JWT keys under a non-root user), ran billing QA, and debugged production with Sentry and Grafana during releases and incidents.',
+            '**Open source and customers.** Co-authored 261 merged PRs from teammates and the community on top of 267 of my own; reviewed and finished community providers (Huawei Cloud, Linode, E2E Cloud) and reviewed OCI, Alibaba Cloud, GitHub and Cloudflare; triaged GitHub issues and Slack; supported Prowler Cloud customers with access, scan scheduling, reports and invoices.',
           ],
         },
       ],
       projects: [
         {
           title: 'Nubify',
-          meta: 'Python, AWS Pricing API',
+          sub: 'Python, AWS Pricing API',
           bullets: [
-            'Final degree project. A CLI to start on AWS with real cost estimates before anything is created.',
+            'Final degree project: a CLI that estimates the real AWS cost of resources before they are created.',
           ],
         },
         {
           title: 'Personal site',
-          meta: 'Astro, TypeScript, Cloudflare',
+          sub: 'Astro, TypeScript, Cloudflare',
           bullets: [
-            'Pinned dependencies behind a seven-day quarantine, strict CSP, signed commits, and Prowler scanning its own repository.',
+            'Pinned dependencies behind a seven-day quarantine, strict CSP, signed commits and Prowler scanning its own repository.',
           ],
         },
       ],
       skills: [
-        { k: 'Languages', v: 'Python, TypeScript, Java, C/C++, SQL, Bash' },
-        { k: 'Backend', v: 'Django, Django REST Framework, Celery, PostgreSQL, REST APIs' },
-        {
-          k: 'Cloud',
-          v: 'AWS, Azure, Google Cloud, Microsoft 365, OpenStack, Okta, MongoDB Atlas, Oracle Cloud',
-        },
-        { k: 'Infrastructure', v: 'Docker, Kubernetes, Terraform, Linux, networking' },
         {
           k: 'Security',
-          v: 'Cloud posture management, detection engineering, IAM, attack paths, CIS Benchmarks, DISA STIG',
+          v: 'CSPM, detection engineering, automated remediation, IAM and privilege escalation, attack paths, secrets detection, vulnerability management, CIS Benchmarks, DISA STIG, NIST, ISO 27001',
         },
-        { k: 'AI', v: 'AI-assisted development, LLM workflows, agents and skills' },
-        { k: 'Tools', v: 'Git, GitHub Actions, pytest' },
+        {
+          k: 'Cloud',
+          v: 'AWS, Azure and Entra ID, Google Cloud, Microsoft 365, OpenStack, Okta, Vercel, MongoDB Atlas, Oracle Cloud',
+        },
+        { k: 'Languages', v: 'Python, TypeScript, PowerShell, SQL, Java, C/C++, Bash' },
+        {
+          k: 'Backend',
+          v: 'Django REST Framework, Celery, PostgreSQL, Neo4j/Cypher, REST APIs, Next.js/React',
+        },
+        {
+          k: 'Infrastructure',
+          v: 'Docker, Kubernetes, Terraform, Linux, GitHub Actions, Trivy, Renovate, Sentry, Grafana',
+        },
+        {
+          k: 'AI',
+          v: 'AI-first development with Claude Code and Codex, shared agent skills, Prowler Studio, MCP',
+        },
         { k: 'Spoken languages', v: 'Spanish (native), English (fluent, C1)' },
       ],
       achievements: [
-        'Sixth of 398 contributors to Prowler by commit count, on a project with 14.8k stars.',
-        'Maintained the open-source community: issue triage, pull request review and Slack support.',
-        'Speaker at Hackén, Jaén, two consecutive years. Attended AWS re:Invent, fwd:cloudsec and RootedCON.',
+        'Sixth of 398 contributors to Prowler: 528 merged contributions (267 PRs authored, 261 co-authored).',
+        'Wrote Prowler’s [new-provider developer guide](https://github.com/prowler-cloud/prowler/pull/8430) and the Attack Paths query guide.',
+        'Speaker at Hackén (Jaén) two consecutive years, with talks and a CTF for attendees. Attended AWS re:Invent, fwd:cloudsec and RootedCON.',
+      ],
+      education: [
+        {
+          title: 'Universidad de Granada',
+          sub: 'Dual Degree in Computer Engineering and Business Administration',
+          dates: '2019 – 2025',
+        },
+        {
+          title: 'Google Cloud',
+          sub: 'Digital Leader learning path',
+          dates: '2023',
+        },
       ],
     },
   },
@@ -449,12 +465,15 @@ export const content: Record<Lang, SiteContent> = {
         'Ingeniero de software especializado en seguridad, desarrollando full-stack, IA y cloud.',
       cta: 'Ver el CV',
       now: [
-        { k: 'Puesto', v: 'Construyendo Lykoi, tras dos años en Prowler' },
+        { k: 'Puesto', v: 'Construyendo Lykoi, tras más de dos años en Prowler' },
         {
           k: 'Enfoque',
-          v: 'Backend en Python (Django, Celery) y checks de seguridad multicloud, providers nuevos end to end',
+          v: 'Detection engineering, remediación automática y providers nuevos end to end',
         },
-        { k: 'Open source', v: 'Prowler, 528 commits' },
+        {
+          k: 'Open source',
+          v: 'Prowler, 528 contribuciones mergeadas (267 PRs propias y 261 como coautor)',
+        },
         { k: 'Ubicación', v: 'Granada, España' },
       ],
       note: '',
@@ -466,7 +485,7 @@ export const content: Record<Lang, SiteContent> = {
       body: [
         'Hola, soy Dani. Ingeniero de software, dos años en Prowler y ahora construyendo Lykoi. Graduado en el Doble Grado de Ingeniería Informática y ADE por la Universidad de Granada. Fuera de la pantalla: deporte, café, fútbol, videojuegos y la parte más friki del cine y las series, de Marvel a Juego de Tronos.',
         'La seguridad me interesaba mucho antes que el cloud. Hice un curso de Google Cloud casi por curiosidad y me fue enganchando. Justo al terminar la carrera me llegó la oportunidad de entrar en Prowler, y ahí me di cuenta de que esto me gusta de verdad.',
-        'Empecé a fondo con AWS y poco a poco me fui abriendo. Escribí checks nuevos para AWS, Azure y GCP, y añadí providers enteros como MongoDB Atlas, Microsoft 365, Vercel, Linode y OpenStack, para que cualquiera que trabaje sobre ellos pueda escanearlos y securizarlos. 528 commits en Prowler en total.',
+        'Empecé a fondo con AWS y poco a poco me fui abriendo. Escribí checks nuevos para AWS, Azure y GCP. Construí los providers de OpenStack y Okta end to end y co-desarrollé los de Vercel y MongoDB Atlas, para que cualquiera que trabaje sobre ellos pueda escanearlos y securizarlos. En Microsoft 365 construí los servicios de Exchange Online, Defender for Office 365 y SharePoint, y revisé y terminé providers de la comunidad como Huawei Cloud, Linode y E2E Cloud. 528 contribuciones mergeadas en Prowler en total.',
         'La carrera me dio las bases que sigo usando a diario: Docker, cloud computing, desarrollo web, redes y lo suficiente de sistemas para entender qué hace de verdad un servicio por debajo. La parte de ADE me dio otra cosa distinta: entender qué necesita de verdad un cliente, valorar una feature con un DAFO, leer un proyecto como una decisión de negocio y no solo técnica, y saber resumir un argumento y defenderlo. Hace que no sea solo el que programa.',
         'También he vivido y estudiado en Annecy (Francia) y en Shrewsbury (Inglaterra). Que te suelten en un sitio donde no dominas el idioma te enseña a buscarte la vida y a entenderte rápido con la gente, que al final es buena parte de lo que pide trabajar en remoto. En Prowler trabajaba en inglés a diario con un equipo internacional.',
         'Lo siguiente que quiero es meterme a fondo en sistemas backend a gran escala y en arquitectura cloud.',
@@ -483,7 +502,7 @@ export const content: Record<Lang, SiteContent> = {
     experience: {
       eyebrow: 'Experiencia',
       title: 'Lo que he\nconstruido',
-      lede: 'Durante dos años trabajé en la parte de detección de un scanner de seguridad cloud open source: los checks que detectan malas configuraciones y los providers que permiten ejecutarlos en cualquier cloud. Ahora estoy construyendo Lykoi.',
+      lede: 'Durante más de dos años trabajé en detección y remediación en Prowler, una plataforma open source de seguridad cloud: los checks que detectan malas configuraciones, los fixers que las corrigen y los providers que permiten ejecutarlos en cualquier cloud. Ahora estoy construyendo Lykoi.',
       roles: [
         {
           company: 'Lykoi',
@@ -495,50 +514,62 @@ export const content: Record<Lang, SiteContent> = {
             },
             {
               metric: 'Rank',
-              text: 'Hallazgos de herramientas distintas correlados en incidentes priorizados.',
+              text: 'Hallazgos correlacionados entre hosts, identidades y recursos cloud, y agrupados en incidentes priorizados con una puntuación de riesgo explicada.',
             },
             {
-              metric: 'MCP',
-              text: 'Un servidor MCP, para que los agentes de IA trabajen con los mismos incidentes.',
+              metric: 'API',
+              text: 'Una sola API detrás del agente, la CLI, el portal y un servidor MCP de solo lectura, para que los agentes de IA trabajen con los mismos incidentes.',
             },
             {
               metric: 'OSS',
-              text: 'Self-hosted, escrito en TypeScript, AGPL-3.0. En desarrollo y aún no instalable.',
+              text: 'Self-hosted, escrito en TypeScript, AGPL-3.0 y desarrollado AI-first con agentes de código. En desarrollo y aún no instalable.',
             },
           ],
           tags: ['TypeScript', 'OCSF', 'MCP', 'Wazuh', 'Prowler', 'Trivy', 'Nuclei'],
         },
         {
           company: 'Prowler',
-          meta: 'Cloud Security Engineer · ene. 2025 – sep. 2026 · En remoto',
+          meta: 'Cloud Security Engineer · jun. 2024 – sep. 2026 · En remoto · Ascendido desde junior a los siete meses',
           impacts: [
             {
-              metric: '528',
-              text: 'Commits mergeados en Prowler: el sexto de 398 contribuidores en un proyecto con 14.800 estrellas.',
+              metric: 'Lead',
+              text: 'Lideré el equipo de Detection & Remediation, de cuatro ingenieros: planificaba y repartía el trabajo del roadmap, organizaba sesiones semanales de dogfooding usando el producto como lo haría un cliente, revisaba cada cambio y desbloqueaba al equipo.',
             },
             {
-              metric: '15',
-              text: 'Providers cloud en los que he trabajado: AWS, Azure, Google Cloud, Microsoft 365, OpenStack, Okta, MongoDB Atlas, Oracle Cloud, Alibaba Cloud, GitHub, Vercel y Linode, entre otros.',
+              metric: '140+',
+              text: 'Checks de seguridad para AWS, Microsoft 365, Okta y OpenStack, mapeados a CIS Benchmarks, DISA STIG y otros frameworks de compliance: cifrado y gestión de claves, exposición de datos, mínimo privilegio en IAM, logging, IMDSv2, GuardDuty y guardrails de Amazon Bedrock.',
+            },
+            {
+              metric: '36',
+              text: '[Fixers](https://github.com/prowler-cloud/prowler/pulls?q=is%3Apr+is%3Amerged+author%3Adanibarranqueroo+fixer) que cierran con un solo comando exposiciones críticas en AWS: buckets de S3 públicos, snapshots públicos, puertos expuestos a internet, Lambda, SQS, ECR y OpenSearch públicos, y claves de KMS programadas para borrado.',
             },
             {
               metric: '2',
-              text: 'OpenStack y Okta, los dos montados end to end: del SDK a los checks, la API, la web y la documentación.',
+              text: 'Providers construidos end to end, [OpenStack](https://github.com/prowler-cloud/prowler/pull/9811) y [Okta](https://github.com/prowler-cloud/prowler/pull/11079): del SDK a los checks, la API REST en Django, la UI en Next.js y la documentación. Co-desarrollé además los de [Vercel](https://github.com/prowler-cloud/prowler/pull/10189) y MongoDB Atlas.',
             },
             {
-              metric: '144',
-              text: 'Pull requests sobre checks y fixers: la lógica de detección que las organizaciones lanzan contra su propia infraestructura.',
+              metric: 'Okta',
+              text: 'Me reuní con clientes como Okta para resolver problemas en producción: añadí [throttling y reintentos](https://github.com/prowler-cloud/prowler/pull/11702) configurables para respetar sus rate limits, y encontré y reporté dos bugs en el SDK oficial de Python de Okta.',
             },
             {
-              metric: 'API',
-              text: 'Funcionalidades backend en Prowler App: endpoints con Django REST Framework, modelos en PostgreSQL y workers de Celery que lanzan los escaneos en segundo plano.',
+              metric: 'M365',
+              text: 'Microsoft 365 más allá de Graph, donde ajustes clave solo se exponen por PowerShell: contribuí al puente Python–PowerShell y construí los servicios de [Exchange Online](https://github.com/prowler-cloud/prowler/pull/7408), Defender for Office 365 y SharePoint, además de checks de Entra ID.',
+            },
+            {
+              metric: 'Graph',
+              text: 'Lideré el rediseño de Attack Paths a partir del dogfooding: una PoC presentada al CEO y al principal engineer, y después la [UI de grafo agrupado](https://github.com/prowler-cloud/prowler/pull/12381), la cobertura de escalada de privilegios de [pathfinding.cloud](https://github.com/prowler-cloud/prowler/pull/12237) en Neo4j/Cypher y la guía para desarrollar queries.',
+            },
+            {
+              metric: 'Secrets',
+              text: 'Sustituí el motor de detección de secretos por [Kingfisher](https://github.com/prowler-cloud/prowler/pull/11694) en el SDK y la API, parcheé [CVE](https://github.com/prowler-cloud/prowler/pull/11592) de contenedores detectadas por Trivy y revisaba las actualizaciones de Renovate antes de cada release.',
             },
             {
               metric: 'Prod',
-              text: 'Incidencias en producción y releases, junto al equipo de plataforma.',
+              text: 'Participaba en las reuniones de producto y roadmap, rediseñé la metadata de los checks para que los hallazgos se entiendan bien, definí los happy paths del agente de IA Lighthouse, construí la integración con Jira, hice QA de facturación y depuré producción con Sentry y Grafana en releases e incidencias.',
             },
             {
-              metric: 'Lead',
-              text: 'Lideré el equipo de detección y remediación, después de un año atendiendo issues de la comunidad, revisando pull requests y dando soporte en Slack.',
+              metric: '528',
+              text: 'Contribuciones mergeadas: 267 PRs propias y 261 como coautor con compañeros y la comunidad. Revisé y terminé providers de la comunidad (Huawei Cloud, Linode, E2E Cloud), atendía issues en GitHub y Slack y daba soporte a clientes de Prowler Cloud.',
             },
           ],
           tags: [
@@ -546,32 +577,18 @@ export const content: Record<Lang, SiteContent> = {
             'Django',
             'Celery',
             'PostgreSQL',
+            'Neo4j',
+            'Next.js',
             'AWS',
-            'Azure',
-            'Google Cloud',
+            'Microsoft 365',
             'pytest',
           ],
-        },
-        {
-          company: 'Prowler',
-          meta: 'Junior Cloud Security Engineer · jun. 2024 – dic. 2024 · En remoto',
-          impacts: [
-            {
-              metric: '80',
-              text: 'Pull requests mergeadas en mis primeros siete meses, empezando por los tests de los checks de Google Cloud y pasando pronto a detecciones nuevas.',
-            },
-            {
-              metric: '7',
-              text: 'Meses desde el primer commit hasta Cloud Security Engineer.',
-            },
-          ],
-          tags: ['Python', 'Google Cloud', 'AWS', 'pytest'],
         },
       ],
       oss: [
         {
           k: 'Prowler',
-          v: 'La plataforma open source de seguridad cloud. Sexto por número de commits de 398 contribuidores, con 528 commits en 15 providers: del SDK a los checks, la API, la web y la documentación.',
+          v: 'La plataforma open source de seguridad cloud. Sexto de 398 contribuidores, con 528 contribuciones mergeadas (267 PRs propias y 261 como coautor) en 15 providers: del SDK a los checks, la API, la web y la documentación.',
         },
         {
           k: 'pathfinding.cloud',
@@ -583,7 +600,10 @@ export const content: Record<Lang, SiteContent> = {
         },
       ],
       speaking: [
-        { k: 'Hackén, Jaén', v: 'Ponente, dos años consecutivos.' },
+        {
+          k: 'Hackén, Jaén',
+          v: 'Ponente dos años consecutivos, con charlas y un CTF para los asistentes.',
+        },
         { k: 'fwd:cloudsec', v: 'Asistente, Berlín.' },
         { k: 'AWS re:Invent', v: 'Asistente, Las Vegas.' },
         { k: 'RootedCON', v: 'Asistente, Madrid.' },
@@ -686,87 +706,190 @@ export const content: Record<Lang, SiteContent> = {
       role: 'Cloud Security Engineer',
       location: 'Granada, España',
       summary:
-        'Ingeniero de software. Dos años en Prowler, la plataforma open source de seguridad cloud (14.800 estrellas en GitHub), construyendo checks de seguridad y providers cloud completos en Python, del SDK y el backend a la API y la web, y liderando el equipo de detección y remediación. Ahora construyo Lykoi, una plataforma de seguridad open source.',
-      education: [
-        {
-          title: 'Universidad de Granada',
-          meta: 'Doble Grado en Ingeniería Informática y ADE',
-          dates: '2019 – 2025',
-        },
-        {
-          title: 'Google Cloud',
-          meta: 'Digital Leader, cuatro badges',
-          dates: '2023',
-        },
-      ],
+        'Ingeniero de seguridad cloud con más de dos años en Prowler, la plataforma open source de seguridad cloud (14.800 estrellas en GitHub). Convierto la investigación sobre malas configuraciones, exposición de datos y permisos excesivos en detecciones probadas y remediación automática en AWS, Azure, GCP, Microsoft 365, Okta y OpenStack, y llevo las features de principio a fin: investigación, diseño de producto, SDK en Python, API en Django y UI en Next.js. Lideré el equipo de Detection & Remediation (4 ingenieros). Ahora construyo Lykoi, una plataforma de seguridad open source.',
       experience: [
         {
           title: 'Lykoi',
-          meta: 'Creador y desarrollador principal · Open source (AGPL-3.0) · lykoi.app',
-          dates: 'sep. 2026 – Actualidad',
+          sub: 'Creador y desarrollador principal',
+          dates: 'sep. 2026 – actualidad',
+          meta: 'Open source (AGPL-3.0) · TypeScript · [lykoi.app](https://lykoi.app)',
           bullets: [
-            'Plataforma self-hosted en TypeScript que correlaciona hallazgos de Wazuh, Prowler, Trivy y Nuclei en incidentes priorizados (OCSF, MCP).',
+            'Plataforma de seguridad self-hosted: conectores enchufables para Wazuh, Prowler, Trivy y Nuclei normalizan los hallazgos a OCSF, correlacionan hosts, identidades y recursos cloud, y los agrupan en incidentes priorizados con una puntuación de riesgo explicada. Una sola API detrás del agente, la CLI, el portal y un servidor MCP de solo lectura; desarrollada AI-first con agentes de código.',
           ],
         },
         {
           title: 'Prowler',
-          meta: 'Cloud Security Engineer · En remoto',
-          dates: 'ene. 2025 – sep. 2026',
+          sub: 'Cloud Security Engineer',
+          dates: 'jun. 2024 – sep. 2026',
+          meta: 'Plataforma open source de seguridad cloud (CSPM) · En remoto, España · ascendido desde junior a los siete meses',
           bullets: [
-            '528 commits mergeados.',
-            'Monté los providers de OpenStack y Okta end to end: SDK, checks, API, web y documentación.',
-            'Checks de seguridad en 15 providers cloud, de AWS y Azure a Okta y OpenStack.',
-            'Amplié Attack Paths, el grafo que encadena malas configuraciones hasta recursos críticos.',
-            'Backend de Prowler App con Django REST Framework, PostgreSQL y workers de Celery.',
-            'Lideré el equipo de detección y remediación; soporte de incidencias en producción y releases.',
-          ],
-        },
-        {
-          title: 'Prowler',
-          meta: 'Junior Cloud Security Engineer · En remoto',
-          dates: 'jun. 2024 – dic. 2024',
-          bullets: [
-            '80 pull requests mergeadas; ascendido a Cloud Security Engineer a los siete meses.',
+            '**Liderazgo de equipo.** Lideré el equipo de Detection & Remediation (4 ingenieros): planificaba y repartía el roadmap, organizaba dogfooding semanal usando el producto como un cliente, revisaba cada cambio y desbloqueaba al equipo.',
+            '**Detection engineering.** Más de 140 checks de seguridad para AWS, Microsoft 365, Okta y OpenStack, mapeados a CIS Benchmarks, DISA STIG y otros frameworks de compliance: cifrado y gestión de claves (KMS, Redshift, RDS, Neptune, DynamoDB), exposición de datos, mínimo privilegio en IAM, logging, IMDSv2, GuardDuty y guardrails de Amazon Bedrock.',
+            '**Remediación automática.** 36 [fixers](https://github.com/prowler-cloud/prowler/pulls?q=is%3Apr+is%3Amerged+author%3Adanibarranqueroo+fixer) que cierran con un comando exposiciones críticas en AWS: buckets y ACL de S3 públicos, snapshots públicos de RDS, EBS, Neptune y DocumentDB, puertos abiertos a internet, Lambda, SQS, ECR, OpenSearch y AMI públicos, y claves KMS pendientes de borrado.',
+            '**Providers nuevos, end to end.** Construí el provider de [OpenStack](https://github.com/prowler-cloud/prowler/pull/9811) (34 checks, multirregión; la cloud abierta detrás de muchas clouds públicas y privadas) y el de [Okta](https://github.com/prowler-cloud/prowler/pull/11079) (checks de DISA STIG), del SDK a la API REST en Django, la UI en Next.js y la documentación. Co-desarrollé [Vercel](https://github.com/prowler-cloud/prowler/pull/10189) y MongoDB Atlas.',
+            '**Fixes para clientes.** Me reuní con clientes como Okta para resolver problemas en producción: añadí [throttling y reintentos](https://github.com/prowler-cloud/prowler/pull/11702) configurables para sus rate limits, y encontré y reporté dos bugs en el SDK oficial de Python de Okta.',
+            '**Microsoft 365 más allá de Graph.** Ayudé a que M365 se pudiera auditar cuando ajustes clave solo se exponen por PowerShell y pocas herramientas lo cubrían: contribuí al puente Python–PowerShell y construí los servicios de [Exchange Online](https://github.com/prowler-cloud/prowler/pull/7408), Defender for Office 365 y SharePoint, y checks de Entra ID (MFA y cuentas solo cloud para administradores, consentimiento de aplicaciones, acceso de invitados).',
+            '**Attack Paths.** Lideré su rediseño a partir de las sesiones semanales de dogfooding: presenté una PoC al CEO y al principal engineer y después saqué la [UI de grafo agrupado](https://github.com/prowler-cloud/prowler/pull/12381), la cobertura de escalada de privilegios de [pathfinding.cloud](https://github.com/prowler-cloud/prowler/pull/12237) en Neo4j/Cypher y la guía para desarrollar queries.',
+            '**Secretos y supply chain.** Sustituí el motor de detección de secretos por [Kingfisher](https://github.com/prowler-cloud/prowler/pull/11694) en el SDK y la API; parcheé [CVE](https://github.com/prowler-cloud/prowler/pull/11592) de contenedores detectadas por Trivy y revisaba las actualizaciones de dependencias de Renovate antes de cada release.',
+            '**Producto y plataforma.** Participé en producto y roadmap; rediseñé la metadata de los checks de AWS, Azure y M365 para que los hallazgos se lean con claridad; definí los happy paths del agente de IA Lighthouse; construí la integración con Jira, arreglé problemas de la API y del despliegue con Docker (claves JWT sin root), hice QA de facturación y depuré producción con Sentry y Grafana en releases e incidencias.',
+            '**Open source y clientes.** Coautor de 261 PRs mergeadas de compañeros y de la comunidad, además de 267 propias; revisé y terminé providers de la comunidad (Huawei Cloud, Linode, E2E Cloud) y revisé los de OCI, Alibaba Cloud, GitHub y Cloudflare; atendía issues de GitHub y Slack; soporte a clientes de Prowler Cloud (accesos, programación de escaneos, informes y facturas).',
           ],
         },
       ],
       projects: [
         {
           title: 'Nubify',
-          meta: 'Python, AWS Pricing API',
+          sub: 'Python, AWS Pricing API',
           bullets: [
-            'TFG. Una CLI para empezar en AWS con estimación de coste real antes de crear nada.',
+            'TFG: una CLI que estima el coste real en AWS de los recursos antes de crearlos.',
           ],
         },
         {
           title: 'Web personal',
-          meta: 'Astro, TypeScript, Cloudflare',
+          sub: 'Astro, TypeScript, Cloudflare',
           bullets: [
-            'Dependencias fijadas con cuarentena de siete días, CSP estricta, commits firmados y Prowler escaneando su propio repo.',
+            'Dependencias fijadas con cuarentena de siete días, CSP estricta, commits firmados y Prowler escaneando su propio repositorio.',
           ],
         },
       ],
       skills: [
-        { k: 'Lenguajes', v: 'Python, TypeScript, Java, C/C++, SQL, Bash' },
-        { k: 'Backend', v: 'Django, Django REST Framework, Celery, PostgreSQL, APIs REST' },
-        {
-          k: 'Cloud',
-          v: 'AWS, Azure, Google Cloud, Microsoft 365, OpenStack, Okta, MongoDB Atlas, Oracle Cloud',
-        },
-        { k: 'Infraestructura', v: 'Docker, Kubernetes, Terraform, Linux, networking' },
         {
           k: 'Seguridad',
-          v: 'Cloud security posture, detection engineering, IAM, attack paths, CIS Benchmarks, DISA STIG',
+          v: 'CSPM, detection engineering, remediación automática, IAM y escalada de privilegios, attack paths, detección de secretos, gestión de vulnerabilidades, CIS Benchmarks, DISA STIG, NIST, ISO 27001',
         },
-        { k: 'IA', v: 'Desarrollo asistido por IA, workflows con LLM, agentes y skills' },
-        { k: 'Herramientas', v: 'Git, GitHub Actions, pytest' },
+        {
+          k: 'Cloud',
+          v: 'AWS, Azure y Entra ID, Google Cloud, Microsoft 365, OpenStack, Okta, Vercel, MongoDB Atlas, Oracle Cloud',
+        },
+        { k: 'Lenguajes', v: 'Python, TypeScript, PowerShell, SQL, Java, C/C++, Bash' },
+        {
+          k: 'Backend',
+          v: 'Django REST Framework, Celery, PostgreSQL, Neo4j/Cypher, APIs REST, Next.js/React',
+        },
+        {
+          k: 'Infraestructura',
+          v: 'Docker, Kubernetes, Terraform, Linux, GitHub Actions, Trivy, Renovate, Sentry, Grafana',
+        },
+        {
+          k: 'IA',
+          v: 'Desarrollo AI-first con Claude Code y Codex, skills de agentes compartidas, Prowler Studio, MCP',
+        },
         { k: 'Idiomas', v: 'Español (nativo), inglés (fluido, C1)' },
       ],
       achievements: [
-        'Sexto de 398 contribuidores de Prowler por número de commits, en un proyecto con 14.800 estrellas.',
-        'Mantuve la comunidad open source: issues, revisión de pull requests y soporte en Slack.',
-        'Ponente en Hackén (Jaén) dos años consecutivos. Asistente a AWS re:Invent, fwd:cloudsec y RootedCON.',
+        'Sexto de 398 contribuidores de Prowler: 528 contribuciones mergeadas (267 PRs propias y 261 como coautor).',
+        'Escribí la [guía para desarrollar providers nuevos](https://github.com/prowler-cloud/prowler/pull/8430) de Prowler y la guía de queries de Attack Paths.',
+        'Ponente en Hackén (Jaén) dos años seguidos, con charlas y un CTF para asistentes. Asistí a AWS re:Invent, fwd:cloudsec y RootedCON.',
+      ],
+      education: [
+        {
+          title: 'Universidad de Granada',
+          sub: 'Doble Grado en Ingeniería Informática y ADE',
+          dates: '2019 – 2025',
+        },
+        {
+          title: 'Google Cloud',
+          sub: 'Itinerario Digital Leader',
+          dates: '2023',
+        },
       ],
     },
   },
+};
+
+/**
+ * The Software Engineer CV. English only, and only ever rendered at
+ * /cv/software-engineer/, which exists so the PDF script can print it.
+ * The site copy and /cv/ use the Cloud Security CV (content.cv).
+ */
+export const cvSoftwareEngineer: CvContent = {
+  role: 'Software Engineer',
+  location: 'Granada, Spain',
+  summary:
+    'Software engineer with over two years at Prowler, the open-source cloud security platform (14.8k GitHub stars), building product end to end: Python SDK, Django REST API with Celery and PostgreSQL, Neo4j graph queries and a Next.js/React UI. Product-minded: I took part in roadmap decisions, ran weekly dogfooding and used PostHog to check what users did with what we shipped. Led a team of 4 engineers. Now building Lykoi, an open-source security platform in TypeScript.',
+  experience: [
+    {
+      title: 'Lykoi',
+      sub: 'Creator & Lead Developer',
+      dates: 'Sep 2026 – Present',
+      meta: 'Open source (AGPL-3.0) · TypeScript · [lykoi.app](https://lykoi.app)',
+      bullets: [
+        'Self-hosted security platform: pluggable connectors for Wazuh, Prowler, Trivy and Nuclei normalise findings to OCSF, correlate hosts, identities and cloud resources, and group them into ranked incidents with explained risk scores. One API behind the agent, CLI, portal and a read-only MCP server; built AI-first with coding agents.',
+      ],
+    },
+    {
+      title: 'Prowler',
+      sub: 'Cloud Security Engineer',
+      dates: 'Jun 2024 – Sep 2026',
+      meta: 'Open-source cloud security platform · Python, TypeScript · Remote, Spain · promoted from junior after seven months',
+      bullets: [
+        '**Team leadership.** Led the Detection & Remediation team (4 engineers): planned and split roadmap work, ran weekly dogfooding sessions using the product as a customer would, reviewed every change and unblocked the team.',
+        '**Full-stack features.** Built the [OpenStack](https://github.com/prowler-cloud/prowler/pull/9811) and [Okta](https://github.com/prowler-cloud/prowler/pull/11079) integrations end to end: Python SDK clients and checks, Django REST API, Next.js/TypeScript UI and docs. Co-built the [Vercel](https://github.com/prowler-cloud/prowler/pull/10189) and MongoDB Atlas integrations across the same stack.',
+        '**Attack Paths.** Led its redesign from dogfooding: PoC presented to the CEO and principal engineer, then shipped the [grouped graph UI](https://github.com/prowler-cloud/prowler/pull/12381) in React/TypeScript, graph queries in Neo4j/Cypher ([pathfinding.cloud](https://github.com/prowler-cloud/prowler/pull/12237) coverage, a cartesian-product fix) and the query developer guide.',
+        '**Product and AI.** Joined product and roadmap meetings; redesigned check metadata so findings read clearly in the product; defined happy paths for the Lighthouse AI agent (common user workflows turned into guided AI flows); used PostHog to see how features were used.',
+        '**Backend and integrations.** Built the [Jira integration](https://github.com/prowler-cloud/prowler/pull/12540) (labels, finding links, tenant info, bulk status); shipped configurable [throttling and retries](https://github.com/prowler-cloud/prowler/pull/11702) after meeting Okta about rate limits; contributed to the Python–PowerShell bridge behind Microsoft 365; API fixes developed and tested with Bruno.',
+        '**Production and releases.** Debugged customer issues with Sentry and Grafana, fixed Docker deployments running as a non-root user (JWT keys), prepared release changelogs, ran billing QA and supported incidents with the platform team.',
+        '**Security engineering.** Shipped 140+ security checks for AWS, Microsoft 365, Okta and OpenStack and 36 automated [fixers](https://github.com/prowler-cloud/prowler/pulls?q=is%3Apr+is%3Amerged+author%3Adanibarranqueroo+fixer) for critical AWS exposures; replaced the secrets-detection engine with [Kingfisher](https://github.com/prowler-cloud/prowler/pull/11694); patched container CVEs and reviewed Renovate updates.',
+        '**Open source and customers.** Co-authored 261 merged PRs from teammates and the community on top of 267 of my own; reviewed and finished community integrations (Huawei Cloud, Linode, E2E Cloud) and reviewed OCI, Alibaba Cloud, GitHub and Cloudflare; triaged GitHub issues and Slack; supported Prowler Cloud customers.',
+      ],
+    },
+  ],
+  projects: [
+    {
+      title: 'Nubify',
+      sub: 'Python, AWS Pricing API',
+      bullets: [
+        'Final degree project: a CLI that estimates the real AWS cost of resources before they are created.',
+      ],
+    },
+    {
+      title: 'Personal site',
+      sub: 'Astro, TypeScript, Cloudflare',
+      bullets: [
+        'Pinned dependencies behind a seven-day quarantine, strict CSP, signed commits and Prowler scanning its own repository.',
+      ],
+    },
+  ],
+  skills: [
+    { k: 'Languages', v: 'Python, TypeScript, SQL, PowerShell, Java, C/C++, Bash' },
+    {
+      k: 'Backend',
+      v: 'Django REST Framework, Celery, PostgreSQL, Neo4j/Cypher, REST APIs, pytest, Bruno',
+    },
+    { k: 'Frontend', v: 'Next.js, React, TypeScript, Astro' },
+    {
+      k: 'Infrastructure',
+      v: 'Docker, Kubernetes, Terraform, Linux, GitHub Actions, Sentry, Grafana, PostHog',
+    },
+    {
+      k: 'Cloud',
+      v: 'AWS, Azure, Google Cloud, Microsoft 365, OpenStack, Okta, Vercel, MongoDB Atlas, Oracle Cloud',
+    },
+    {
+      k: 'Security',
+      v: 'Cloud posture management, detection engineering, automated remediation, IAM, secrets detection, CIS Benchmarks',
+    },
+    {
+      k: 'AI',
+      v: 'AI-first development with Claude Code and Codex, shared agent skills, Prowler Studio, MCP',
+    },
+    { k: 'Spoken languages', v: 'Spanish (native), English (fluent, C1)' },
+  ],
+  achievements: [
+    'Sixth of 398 contributors to Prowler: 528 merged contributions (267 PRs authored, 261 co-authored).',
+    'Wrote Prowler’s [new-provider developer guide](https://github.com/prowler-cloud/prowler/pull/8430) and the Attack Paths query guide.',
+    'Speaker at Hackén (Jaén) two consecutive years, with talks and a CTF for attendees. Attended AWS re:Invent, fwd:cloudsec and RootedCON.',
+  ],
+  education: [
+    {
+      title: 'Universidad de Granada',
+      sub: 'Dual Degree in Computer Engineering and Business Administration',
+      dates: '2019 – 2025',
+    },
+    {
+      title: 'Google Cloud',
+      sub: 'Digital Leader learning path',
+      dates: '2023',
+    },
+  ],
 };

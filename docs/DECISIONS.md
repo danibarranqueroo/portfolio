@@ -463,6 +463,26 @@ download link to a real file. One page, vector, selectable text, no images.
 CI installs Chromium (`playwright install --with-deps chromium`) before
 building, because the build no longer completes without it.
 
+## Two CV variants, and the build enforces one page
+
+There are two base CVs: Cloud Security Engineer (the default, at `/cv/` and
+`/es/cv/`) and Software Engineer (English only). The second renders at
+`/cv/software-engineer/` purely so the PDF script can print it the same way;
+the site links to its PDF, not the page. That page is `noindex`, filtered out
+of the sitemap, and passes `localized={false}` to `BaseLayout` so it emits no
+hreflang alternates or language switch pointing at an `/es/` twin that does
+not exist.
+
+CV and experience copy carries `**bold**` lead-ins and `[label](url)` PR
+links. `src/lib/inline.ts` renders exactly those two, after escaping, and only
+for `https:` and `mailto:` URLs, so `set:html` cannot emit anything else.
+Chromium keeps the links as real annotations in the PDF.
+
+The longer two-role CV only fits A4 at 8pt with 1.2 leading and 7/11mm
+margins (measured: at 8.5pt it ran about ten lines over). Because the fit is
+tight, `render-cv-pdf.mjs` counts the PDF's pages and fails the build on
+anything but one, rather than quietly shipping a stray line on page two.
+
 ## Fonts are self-hosted, and the PDF is why
 
 Self-hosting had been on the list for a while as a privacy and control point.

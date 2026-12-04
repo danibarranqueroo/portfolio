@@ -10,9 +10,15 @@ interface Props {
   description: string;
   /** Keep a page out of search results while its content is still placeholder. */
   noindex?: boolean;
+  /**
+   * False for a page that exists in one locale only (the Software Engineer
+   * CV). It then emits no hreflang alternates and no language switch, which
+   * would otherwise point at a page that does not exist.
+   */
+  localized?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, localized = true } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const c = content[lang];
@@ -55,12 +61,14 @@ const other = (Object.keys(languages) as Array<keyof typeof languages>).find((l)
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={new URL(withSlash(normalized), Astro.site).toString()}
-    />
+    {localized && alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    {localized && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={new URL(withSlash(normalized), Astro.site).toString()}
+      />
+    )}
 
     <!-- Runs before first paint so a stored theme never flashes the wrong one.
          Its CSP hash is derived from the same constant in astro.config.mjs. -->
@@ -134,7 +142,7 @@ const other = (Object.keys(languages) as Array<keyof typeof languages>).find((l)
       <footer class="site-footer">
         <span>{c.footer.rights}</span>
         <span>
-          {other && <a href={localizePath(normalized, other)}>{languages[other]}</a>}
+          {localized && other && <a href={localizePath(normalized, other)}>{languages[other]}</a>}
         </span>
       </footer>
     </div>

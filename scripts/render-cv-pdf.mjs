@@ -27,6 +27,7 @@ const PUBLIC = resolve(process.cwd(), 'public');
 const PAGES = [
   { url: '/cv/', out: 'cv/daniel-barranquero-cv.pdf' },
   { url: '/es/cv/', out: 'cv/daniel-barranquero-cv-es.pdf' },
+  { url: '/cv/software-engineer/', out: 'cv/daniel-barranquero-cv-software-engineer.pdf' },
 ];
 
 const TYPES = {
@@ -71,13 +72,20 @@ try {
     await page.evaluate(() => document.fonts.ready);
 
     mkdirSync(join(DIST, 'cv'), { recursive: true });
-    await page.pdf({
+    const pdf = await page.pdf({
       path: join(DIST, out),
       format: 'A4',
       printBackground: true,
       // Margins live in the @page rule so the screen and the PDF agree.
       margin: { top: '0', right: '0', bottom: '0', left: '0' },
     });
+
+    // The CV is a one-page document. A second page means the content grew
+    // past A4, and a recruiter would get a stray line on page two, so the
+    // build fails instead of shipping it. Chromium writes each page as an
+    // uncompressed /Type /Page object, so counting them is enough.
+    const pages = pdf.toString('latin1').match(/\/Type\s*\/Page(?![a-zA-Z])/g)?.length ?? 0;
+    if (pages !== 1) throw new Error(`${out} has ${pages} pages; the CV must fit on one A4 page`);
 
     // Also drop a copy in public/. The dev server has no idea dist/ exists,
     // so without this the download link 404s on localhost and the browser
@@ -88,7 +96,7 @@ try {
     copyFileSync(join(DIST, out), join(PUBLIC, out));
 
     const kb = Math.round(statSync(join(DIST, out)).size / 1024);
-    console.log(`  ${out}  ${kb} KB  (dist + public)`);
+    console.log(`  ${out}  ${kb} KB, ${pages} page  (dist + public)`);
   }
 } finally {
   await browser.close();

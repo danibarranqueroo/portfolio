@@ -33,6 +33,9 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
+      // English-only and noindex: it exists to be printed to a PDF. /cv/ is
+      // the canonical CV.
+      filter: (page) => !page.includes('/cv/software-engineer/'),
     }),
   ],
 

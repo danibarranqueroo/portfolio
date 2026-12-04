@@ -1,0 +1,19 @@
+---
+import Cv from '../../components/pages/Cv.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+/**
+ * The Software Engineer CV. It exists so scripts/render-cv-pdf.mjs can print
+ * it; the site links to the PDF, not to this page. English only, so it opts
+ * out of hreflang alternates and the language switch, and stays out of search
+ * and the sitemap: /cv/ is the canonical CV.
+ */
+---
+<BaseLayout
+  title="CV (Software Engineer) · Daniel Barranquero"
+  description="Curriculum vitae, Software Engineer version, also available as a PDF."
+  noindex
+  localized={false}
+>
+  <Cv lang="en" variant="software" />
+</BaseLayout>
