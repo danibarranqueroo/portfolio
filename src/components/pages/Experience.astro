@@ -1,6 +1,7 @@
 ---
 import { content } from '../../data/content';
 import type { Lang } from '../../i18n/ui';
+import { inline } from '../../lib/inline';
 
 const { lang } = Astro.props as { lang: Lang };
 const c = content[lang].experience;
@@ -29,7 +30,7 @@ const c = content[lang].experience;
             {role.impacts.map((i) => (
               <li class="impact">
                 <span class="metric">{i.metric}</span>
-                <span class="impact-t">{i.text}</span>
+                <span class="impact-t" set:html={inline(i.text)} />
               </li>
             ))}
           </ul>

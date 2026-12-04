@@ -866,6 +866,17 @@ main > .wide {
   margin: 0;
   line-height: 1.25;
 }
+/* The role, degree or stack, on the title line. Same face, lighter, so the
+   company still reads first. */
+.cv-entry-sub {
+  font-weight: 400;
+}
+.cv-entry-title .cv-sep {
+  font-weight: 400;
+}
+.cv-bullets strong {
+  font-weight: 600;
+}
 .cv-entry-dates {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -925,7 +936,7 @@ main > .wide {
 @media print {
   @page {
     size: A4;
-    margin: 8mm 14mm;
+    margin: 7mm 11mm;
   }
   :root {
     color-scheme: light;
@@ -956,52 +967,60 @@ main > .wide {
     max-width: none;
   }
   .cv-name {
-    font-size: 21pt;
+    font-size: 19pt;
   }
   .cv-role {
-    font-size: 8pt;
-    margin-top: 5pt;
+    font-size: 7.5pt;
+    margin-top: 3pt;
+  }
+  .cv-head {
+    padding-bottom: 5pt;
   }
   /* One line, or it wraps a stray "Granada, Spain" and costs a whole line. */
   .cv-contact {
     font-size: 7.2pt;
-    margin-top: 5pt;
+    margin-top: 3pt;
+    line-height: 1.3;
   }
   .cv-sep {
     padding: 0 3px;
   }
+  /* 8pt body, 1.2 leading and the margins above are what fit the
+     two-role CV with lead-in bullets on one A4 page (measured; 8.5pt ran ten
+     lines over). Plex's large x-height keeps 8pt legible. The build fails if
+     a PDF reaches a second page, see scripts/render-cv-pdf.mjs. */
   .cv-block {
-    margin-top: 6pt;
+    margin-top: 4pt;
     break-inside: avoid;
   }
   .cv-sect {
-    font-size: 9.5pt;
-    margin-bottom: 5pt;
+    font-size: 9pt;
+    margin-bottom: 2.5pt;
+    padding-bottom: 1.5pt;
   }
   .cv-summary {
-    font-size: 9.5pt;
     max-width: none;
   }
   .cv-entry + .cv-entry {
-    margin-top: 5pt;
+    margin-top: 4pt;
   }
   .cv-entry-title {
-    font-size: 11pt;
+    font-size: 10.5pt;
   }
   .cv-entry-dates,
   .cv-entry-meta {
-    font-size: 9pt;
+    font-size: 8pt;
   }
   /* The inherited body line-height gave each one-line meta ~20px for 9pt
      text; matching the bullets is what keeps the CV on one A4 page. */
   .cv-entry-meta {
-    line-height: 1.27;
+    line-height: 1.2;
   }
   .cv-summary,
   .cv-bullets,
   .cv-skills {
-    font-size: 9pt;
-    line-height: 1.27;
+    font-size: 8pt;
+    line-height: 1.2;
   }
   .cv .cv-entry,
   .cv .cv-bullets li,
@@ -1009,7 +1028,7 @@ main > .wide {
     break-inside: avoid;
   }
   .cv .cv-bullets li {
-    margin-top: 1.5pt;
+    margin-top: 1.2pt;
   }
   .cv .cv-skills li {
     margin-top: 1pt;

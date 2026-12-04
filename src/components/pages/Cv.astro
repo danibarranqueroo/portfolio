@@ -1,6 +1,7 @@
 ---
-import { content } from '../../data/content';
+import { type CvContent, content, cvSoftwareEngineer } from '../../data/content';
 import type { Lang } from '../../i18n/ui';
+import { inline } from '../../lib/inline';
 
 /**
  * A one-page CV, laid out after the NIT Warangal Overleaf template Dani chose:
@@ -11,15 +12,28 @@ import type { Lang } from '../../i18n/ui';
  * the template itself. Computer Modern is not available, so the site's serif
  * carries the same role.
  *
- * Content comes from content.cv, which is written short on purpose. See the
- * note on CvContent for why it is not derived from the site copy.
+ * Two variants exist. `security` (the default, both locales) renders
+ * content.cv; `software` renders the English-only Software Engineer CV, which
+ * lives at /cv/software-engineer/ so the PDF script can print it like any other
+ * page. Summary, bullets, entry meta and skills accept `**bold**` and
+ * `[label](url)`; see lib/inline.
  */
-const { lang } = Astro.props as { lang: Lang };
+interface Props {
+  lang: Lang;
+  variant?: 'security' | 'software';
+}
+const { lang, variant = 'security' } = Astro.props;
 const es = lang === 'es';
 const c = content[lang];
-const cv = c.cv;
+const cv: CvContent = variant === 'software' ? cvSoftwareEngineer : c.cv;
 const links = c.links;
-const pdfHref = es ? '/cv/daniel-barranquero-cv-es.pdf' : '/cv/daniel-barranquero-cv.pdf';
+
+const PDF = {
+  security: es ? '/cv/daniel-barranquero-cv-es.pdf' : '/cv/daniel-barranquero-cv.pdf',
+  software: '/cv/daniel-barranquero-cv-software-engineer.pdf',
+};
+const primaryPdf = PDF[variant];
+const otherPdf = variant === 'software' ? PDF.security : PDF.software;
 
 const t = {
   summary: es ? 'Resumen' : 'Summary',
@@ -27,8 +41,14 @@ const t = {
   experience: es ? 'Experiencia' : 'Experience',
   projects: es ? 'Proyectos' : 'Projects',
   skills: es ? 'Stack técnico' : 'Technical skills',
-  achievements: es ? 'Otros datos' : 'Achievements',
+  achievements: es ? 'Logros' : 'Achievements',
   print: es ? 'Descargar el CV en PDF' : 'Download CV as PDF',
+  other:
+    variant === 'software'
+      ? 'Cloud Security Engineer version (PDF)'
+      : es
+        ? 'Versión Software Engineer (PDF, en inglés)'
+        : 'Software Engineer version (PDF)',
   hint: es ? 'Una página, generado en cada build.' : 'One page, generated on every build.',
 };
 ---
@@ -38,33 +58,32 @@ const t = {
     <h1 class="cv-name">Daniel Barranquero</h1>
     <p class="cv-role">{cv.role}</p>
     <p class="cv-contact">
+      <span>{cv.location}</span>
+      <span class="cv-sep" aria-hidden="true">·</span>
       <a href={links.email}>josedanielbarranqueroortigosa@gmail.com</a>
-      <span class="cv-sep" aria-hidden="true">·</span>
-      <a href={links.github} rel="me noopener">github.com/danibarranqueroo</a>
-      <span class="cv-sep" aria-hidden="true">·</span>
-      <a href={links.linkedin} rel="me noopener">linkedin.com/in/danibarranquero</a>
       <span class="cv-sep" aria-hidden="true">·</span>
       <a href="https://danibarranquero.com">danibarranquero.com</a>
       <span class="cv-sep" aria-hidden="true">·</span>
-      <span>{cv.location}</span>
+      <a href={links.linkedin} rel="me noopener">linkedin.com/in/danibarranquero</a>
+      <span class="cv-sep" aria-hidden="true">·</span>
+      <a href={links.github} rel="me noopener">github.com/danibarranqueroo</a>
     </p>
   </header>
 
   <div class="cv-actions no-print">
-    <a class="btn" href={pdfHref} download>{t.print}</a>
+    <a class="btn" href={primaryPdf} download>{t.print}</a>
+    <a class="lnk" href={otherPdf} download>{t.other}</a>
     <span class="lnk">{t.hint}</span>
   </div>
 
-
   <section class="cv-block">
     <h2 class="cv-sect">{t.summary}</h2>
-    <p class="cv-summary">{cv.summary}</p>
+    <p class="cv-summary" set:html={inline(cv.summary)} />
   </section>
 
   {
     (
       [
-        [t.education, cv.education],
         [t.experience, cv.experience],
         [t.projects, cv.projects],
       ] as const
@@ -74,14 +93,22 @@ const t = {
         {entries.map((e) => (
           <div class="cv-entry">
             <div class="cv-entry-top">
-              <h3 class="cv-entry-title">{e.title}</h3>
+              <h3 class="cv-entry-title">
+                {e.title}
+                {e.sub && (
+                  <>
+                    <span class="cv-sep" aria-hidden="true">·</span>
+                    <span class="cv-entry-sub">{e.sub}</span>
+                  </>
+                )}
+              </h3>
               {e.dates && <span class="cv-entry-dates">{e.dates}</span>}
             </div>
-            {e.meta && <p class="cv-entry-meta">{e.meta}</p>}
+            {e.meta && <p class="cv-entry-meta" set:html={inline(e.meta)} />}
             {e.bullets && (
               <ul class="cv-bullets">
                 {e.bullets.map((b) => (
-                  <li>{b}</li>
+                  <li set:html={inline(b)} />
                 ))}
               </ul>
             )}
@@ -98,7 +125,7 @@ const t = {
         cv.skills.map((sk) => (
           <li>
             <span class="cv-skill-k">{sk.k}</span>
-            <span>{sk.v}</span>
+            <span set:html={inline(sk.v)} />
           </li>
         ))
       }
@@ -108,7 +135,29 @@ const t = {
   <section class="cv-block">
     <h2 class="cv-sect">{t.achievements}</h2>
     <ul class="cv-bullets">
-      {cv.achievements.map((a) => <li>{a}</li>)}
+      {cv.achievements.map((a) => <li set:html={inline(a)} />)}
     </ul>
+  </section>
+
+  <section class="cv-block">
+    <h2 class="cv-sect">{t.education}</h2>
+    {
+      cv.education.map((e) => (
+        <div class="cv-entry">
+          <div class="cv-entry-top">
+            <h3 class="cv-entry-title">
+              {e.title}
+              {e.sub && (
+                <>
+                  <span class="cv-sep" aria-hidden="true">·</span>
+                  <span class="cv-entry-sub">{e.sub}</span>
+                </>
+              )}
+            </h3>
+            {e.dates && <span class="cv-entry-dates">{e.dates}</span>}
+          </div>
+        </div>
+      ))
+    }
   </section>
 </article>
