@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-07T18:57:51.905298",
+  "generatedAt": "2026-12-15T01:14:47.565290",
   "prowlerVersion": "5.42.0",
   "provider": "cloudflare",
-  "target": "Josedanielbarranqueroortigosa@gmail.com's Account (4 zones)",
-  "total": 70,
-  "pass": 46,
+  "target": "Josedanielbarranqueroortigosa@gmail.com's Account (5 zones)",
+  "total": 73,
+  "pass": 49,
   "fail": 24,
-  "passRate": 66,
+  "passRate": 67,
   "failBySeverity": {
     "High": 13,
     "Medium": 7,
@@ -403,6 +403,20 @@
       "title": "DNS records pointing to hostnames have valid targets without takeover risk",
       "status": "PASS",
       "severity": "High",
+      "detail": "CNAME record docs.lykoi.app points to valid target lykoi.pages.dev.",
+      "risk": "Dangling **DNS records** pointing to non-existent targets create multiple vulnerabilities. Dangling CNAME/NS allows **subdomain takeover**; dangling MX allows **mail interception**. Attackers can impersonate your organization, hijack services, or redirect legitimate traffic to attacker-controlled infrastructure.",
+      "remediation": "Remove or update **dangling DNS records** to prevent takeover and interception attacks.\n- Regularly audit DNS records when decommissioning services\n- Remove CNAME, MX, NS, and SRV records pointing to deprovisioned resources\n- Monitor for unauthorized changes to DNS records\n- Consider using DNS monitoring tools to detect dangling records",
+      "service": "dns",
+      "categories": [
+        "internet-exposed"
+      ],
+      "disposition": null
+    },
+    {
+      "id": "dns_record_cname_target_valid",
+      "title": "DNS records pointing to hostnames have valid targets without takeover risk",
+      "status": "PASS",
+      "severity": "High",
       "detail": "CNAME record lykoi.app points to valid target lykoi-website.pages.dev.",
       "risk": "Dangling **DNS records** pointing to non-existent targets create multiple vulnerabilities. Dangling CNAME/NS allows **subdomain takeover**; dangling MX allows **mail interception**. Attackers can impersonate your organization, hijack services, or redirect legitimate traffic to attacker-controlled infrastructure.",
       "remediation": "Remove or update **dangling DNS records** to prevent takeover and interception attacks.\n- Regularly audit DNS records when decommissioning services\n- Remove CNAME, MX, NS, and SRV records pointing to deprovisioned resources\n- Monitor for unauthorized changes to DNS records\n- Consider using DNS monitoring tools to detect dangling records",
@@ -628,6 +642,20 @@
       "title": "DNS records do not use wildcard entries",
       "status": "PASS",
       "severity": "Medium",
+      "detail": "DNS record docs.lykoi.app (CNAME) is not a wildcard record.",
+      "risk": "**Wildcard DNS records** can expose unintended services and increase attack surface.\n- **Confidentiality**: any subdomain resolves, potentially exposing internal naming conventions; wildcard MX allows mail interception\n- **Integrity**: attackers can access unintended services via arbitrary subdomains\n- **Availability**: wildcard records may route traffic or services not designed for public access",
+      "remediation": "Avoid using **wildcard DNS records** unless absolutely necessary.\n- Use specific subdomain records instead of wildcards\n- If wildcards are required, ensure the target service handles unknown subdomains securely\n- Document the business justification for any wildcard records\n- Combine with proper web server configuration to reject unknown hosts",
+      "service": "dns",
+      "categories": [
+        "internet-exposed"
+      ],
+      "disposition": null
+    },
+    {
+      "id": "dns_record_no_wildcard",
+      "title": "DNS records do not use wildcard entries",
+      "status": "PASS",
+      "severity": "Medium",
       "detail": "DNS record lykoi.app (CNAME) is not a wildcard record.",
       "risk": "**Wildcard DNS records** can expose unintended services and increase attack surface.\n- **Confidentiality**: any subdomain resolves, potentially exposing internal naming conventions; wildcard MX allows mail interception\n- **Integrity**: attackers can access unintended services via arbitrary subdomains\n- **Availability**: wildcard records may route traffic or services not designed for public access",
       "remediation": "Avoid using **wildcard DNS records** unless absolutely necessary.\n- Use specific subdomain records instead of wildcards\n- If wildcards are required, ensure the target service handles unknown subdomains securely\n- Document the business justification for any wildcard records\n- Combine with proper web server configuration to reject unknown hosts",
@@ -713,6 +741,20 @@
       "status": "PASS",
       "severity": "Medium",
       "detail": "DNS record www.danibarranquero.com (AAAA) is proxied through Cloudflare.",
+      "risk": "Unproxied **DNS records** expose origin server IP addresses directly to the internet.\n- **Confidentiality**: origin IP exposure enables targeted reconnaissance and attacks\n- **Integrity**: direct access to origin bypasses WAF and security controls\n- **Availability**: origin is exposed to DDoS attacks without Cloudflare protection",
+      "remediation": "Enable the **Cloudflare proxy** (orange cloud) for DNS records that should be protected.\n- Proxied records benefit from DDoS protection, WAF, and caching\n- Origin server IP addresses are hidden from public DNS queries\n- Apply defense in depth by combining proxy protection with origin hardening\n- Some record types (MX, TXT) cannot be proxied by design",
+      "service": "dns",
+      "categories": [
+        "internet-exposed"
+      ],
+      "disposition": null
+    },
+    {
+      "id": "dns_record_proxied",
+      "title": "Cloudflare proxy is enabled for applicable DNS records",
+      "status": "PASS",
+      "severity": "Medium",
+      "detail": "DNS record docs.lykoi.app (CNAME) is proxied through Cloudflare.",
       "risk": "Unproxied **DNS records** expose origin server IP addresses directly to the internet.\n- **Confidentiality**: origin IP exposure enables targeted reconnaissance and attacks\n- **Integrity**: direct access to origin bypasses WAF and security controls\n- **Availability**: origin is exposed to DDoS attacks without Cloudflare protection",
       "remediation": "Enable the **Cloudflare proxy** (orange cloud) for DNS records that should be protected.\n- Proxied records benefit from DDoS protection, WAF, and caching\n- Origin server IP addresses are hidden from public DNS queries\n- Apply defense in depth by combining proxy protection with origin hardening\n- Some record types (MX, TXT) cannot be proxied by design",
       "service": "dns",
